@@ -1,0 +1,143 @@
+{{> _head.html}}
+{{> _header.html}}
+
+<section class="hero">
+  <div class="hero-media" aria-hidden="true">
+    <div class="hero-photo"></div>
+  </div>
+  <div class="container hero-content">
+    <p class="eyebrow hero-eyebrow">ГОРОДСКОЙ ФЕСТИВАЛЬ · <span id="heroDates">{{festivalDates}}</span></p>
+    <h1 class="hero-title">
+      <span class="hero-title-line">Музыка,</span>
+      <span class="hero-title-line hero-title-line--accent">идеи и люди.</span>
+    </h1>
+    <p class="hero-lead">Три площадки, два дня, десятки событий. Выберите мероприятия и запишитесь онлайн. Свободные места считаются по данным из базы.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#catalog">СМОТРЕТЬ ПРОГРАММУ</a>
+      <a class="btn btn-ghost" href="/register" id="heroRegisterBtn">СОЗДАТЬ АККАУНТ</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">СОБЫТИЙ</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">ПЛОЩАДКИ</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">2</span>
+        <span class="stat-label">ДНЯ</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tinted" id="my-events-section" style="display:none">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">ДЛЯ ВАС</p>
+        <h2 class="section-title">Мои ближайшие мероприятия</h2>
+      </div>
+      <a class="link-arrow" href="/account">Все записи <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="cards-grid cards-grid--three" id="myUpcomingList">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="catalog">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">ПРОГРАММА</p>
+      <h2 class="section-title">Афиша мероприятий</h2>
+      <p class="section-lead">Концерты, мастер-классы, лекции, театр и маркет. Фильтры и поиск работают без перезагрузки страницы.</p>
+    </div>
+
+    <div class="filters-panel">
+      <div class="filter-search">
+        <label class="field-label" for="searchInput">ПОИСК</label>
+        <input class="input" id="searchInput" type="search" placeholder="Название или описание…" autocomplete="off">
+      </div>
+      <div class="filter-group">
+        <div class="filter-item">
+          <label class="field-label" for="filterCategory">КАТЕГОРИЯ</label>
+          <select class="input input--select" id="filterCategory">
+            <option value="">Все категории</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label class="field-label" for="filterVenue">ПЛОЩАДКА</label>
+          <select class="input input--select" id="filterVenue">
+            <option value="">Все площадки</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label class="field-label" for="filterDate">ДАТА</label>
+          <input class="input" id="filterDate" type="date">
+        </div>
+        <div class="filter-item">
+          <label class="field-label" for="filterSort">СОРТИРОВКА</label>
+          <select class="input input--select" id="filterSort">
+            <option value="date_asc">Сначала ближайшие</option>
+            <option value="date_desc">Сначала поздние</option>
+            <option value="title_asc">По названию</option>
+            <option value="seats_desc">Больше свободных мест</option>
+          </select>
+        </div>
+      </div>
+      <div class="filters-footer">
+        <span class="results-count" id="resultsCount">Загружаем…</span>
+        <button class="btn btn-ghost btn-small" id="resetFilters" type="button">СБРОСИТЬ</button>
+      </div>
+    </div>
+
+    <div class="catalog-state" id="catalogState" aria-live="polite"></div>
+    <div class="cards-grid" id="eventsGrid">
+      <!-- cards injected by JS -->
+    </div>
+
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<section class="section section--tinted" id="about">
+  <div class="container about-layout">
+    <div class="about-text">
+      <p class="eyebrow">О ФЕСТИВАЛЕ</p>
+      <h2 class="section-title">Город, который звучит</h2>
+      <p class="body-text">FESTIVAL HUB — два дня музыки, мастер-классов, лекций и еды в центре Москвы. На площадках — независимые команды и локальные бренды.</p>
+      <p class="body-text">На сайте можно собрать личную программу: выбрать события, записаться и следить за свободными местами.</p>
+      <div class="about-points">
+        <div class="about-point">
+          <span class="about-point-icon" aria-hidden="true">01</span>
+          <span class="about-point-text">Выбирайте события по интересам и площадкам</span>
+        </div>
+        <div class="about-point">
+          <span class="about-point-icon" aria-hidden="true">02</span>
+          <span class="about-point-text">Записывайтесь в один клик — место фиксируется в базе сразу</span>
+        </div>
+        <div class="about-point">
+          <span class="about-point-icon" aria-hidden="true">03</span>
+          <span class="about-point-text">Управляйте своими записями в личном кабинете</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-card-inner">
+        <p class="about-card-label">БЛИЖАЙШИЙ ФЕСТИВАЛЬ</p>
+        <p class="about-card-date" id="aboutDates">{{festivalDates}}</p>
+        <p class="about-card-city" id="aboutCity">{{festivalCity}}</p>
+        <div class="about-card-divider"></div>
+        <p class="about-card-note">Вход на большинство событий свободный по записи. Количество мест ограничено вместимостью площадки.</p>
+        <a class="btn btn-primary" href="#catalog">ВЫБРАТЬ СОБЫТИЕ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{> _footer.html}}

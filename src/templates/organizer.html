@@ -1,0 +1,285 @@
+{{> _head.html}}
+{{> _header.html}}
+
+<section class="section section--page">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">ПАНЕЛЬ ОРГАНИЗАТОРА</p>
+        <h1 class="section-title">Управление фестивалем</h1>
+        <p class="section-lead">Мероприятия, справочники, записи и статистика. Все изменения сохраняются в базе.</p>
+      </div>
+      <div class="admin-user-badge" id="adminUserBadge"></div>
+    </div>
+
+    <div class="admin-tabs" role="tablist" aria-label="Разделы панели">
+      <button class="admin-tab is-active" role="tab" aria-selected="true" data-tab="events">МЕРОПРИЯТИЯ</button>
+      <button class="admin-tab" role="tab" aria-selected="false" data-tab="registrations">ЗАПИСИ</button>
+      <button class="admin-tab" role="tab" aria-selected="false" data-tab="catalogs">СПРАВОЧНИКИ</button>
+      <button class="admin-tab" role="tab" aria-selected="false" data-tab="stats">СТАТИСТИКА</button>
+      <button class="admin-tab" role="tab" aria-selected="false" data-tab="settings">НАСТРОЙКИ</button>
+    </div>
+
+    <!-- EVENTS TAB -->
+    <div class="admin-panel" id="tab-events">
+      <div class="admin-split">
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <h2 class="card-title" id="eventFormTitle">Новое мероприятие</h2>
+              <p class="card-subtitle">Заполните данные и загрузите изображение (JPEG/PNG/WebP, до 2 МБ).</p>
+            </div>
+            <button class="btn btn-ghost btn-small" id="eventFormReset" type="button">СБРОСИТЬ</button>
+          </div>
+          <form class="form" id="eventForm" novalidate enctype="multipart/form-data">
+            <input type="hidden" id="eventId" name="id">
+            <div class="field">
+              <label class="field-label" for="eventTitleInput">НАЗВАНИЕ</label>
+              <input class="input" id="eventTitleInput" name="title" required maxlength="160" placeholder="Название мероприятия">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="eventCategoryInput">КАТЕГОРИЯ</label>
+                <select class="input input--select" id="eventCategoryInput" name="category_id" required></select>
+              </div>
+              <div class="field">
+                <label class="field-label" for="eventVenueInput">ПЛОЩАДКА</label>
+                <select class="input input--select" id="eventVenueInput" name="venue_id" required></select>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="eventDescriptionInput">ОПИСАНИЕ</label>
+              <textarea class="input input--textarea" id="eventDescriptionInput" name="description" rows="4" required placeholder="Коротко расскажите о мероприятии"></textarea>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="eventStartInput">НАЧАЛО</label>
+                <input class="input" id="eventStartInput" name="starts_at" type="datetime-local" required>
+              </div>
+              <div class="field">
+                <label class="field-label" for="eventEndInput">ОКОНЧАНИЕ</label>
+                <input class="input" id="eventEndInput" name="ends_at" type="datetime-local" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="eventCapacityInput">ВМЕСТИМОСТЬ</label>
+                <input class="input" id="eventCapacityInput" name="capacity" type="number" min="1" max="100000" required placeholder="Например, 50">
+              </div>
+              <div class="field">
+                <label class="field-label" for="eventImageInput">ИЗОБРАЖЕНИЕ</label>
+                <input class="input input--file" id="eventImageInput" name="image" type="file" accept="image/jpeg,image/png,image/webp">
+              </div>
+            </div>
+            <div class="field field--inline" id="removeImageWrap" style="display:none">
+              <label class="checkbox-label">
+                <input type="checkbox" id="removeImageCheck" name="remove_image">
+                <span>Удалить текущее изображение</span>
+              </label>
+            </div>
+            <div class="image-preview" id="imagePreview" style="display:none">
+              <img id="imagePreviewImg" src="" alt="Текущее изображение">
+            </div>
+            <div class="form-message" id="eventFormMessage" aria-live="polite"></div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="eventFormSubmit">СОХРАНИТЬ МЕРОПРИЯТИЕ</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head admin-card-head--row">
+            <div>
+              <h2 class="card-title">Список мероприятий</h2>
+              <p class="card-subtitle">Поиск, редактирование и удаление.</p>
+            </div>
+          </div>
+          <div class="admin-toolbar">
+            <input class="input" id="adminEventSearch" type="search" placeholder="Поиск по названию…">
+            <button class="btn btn-ghost btn-small" id="adminEventSearchBtn" type="button">НАЙТИ</button>
+          </div>
+          <div id="adminEventsState" class="catalog-state" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>МЕРОПРИЯТИЕ</th>
+                  <th>ДАТА</th>
+                  <th>МЕСТА</th>
+                  <th>ДЕЙСТВИЯ</th>
+                </tr>
+              </thead>
+              <tbody id="adminEventsBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="adminEventsPagination"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- REGISTRATIONS TAB -->
+    <div class="admin-panel" id="tab-registrations" style="display:none">
+      <div class="admin-card">
+        <div class="admin-card-head admin-card-head--row">
+          <div>
+            <h2 class="card-title">Записи участников</h2>
+            <p class="card-subtitle">Поиск по имени и названию мероприятия, фильтры по мероприятию и дате.</p>
+          </div>
+        </div>
+        <div class="admin-toolbar admin-toolbar--wrap">
+          <input class="input" id="regSearch" type="search" placeholder="Имя, e-mail или мероприятие…">
+          <select class="input input--select" id="regEventFilter">
+            <option value="">Все мероприятия</option>
+          </select>
+          <input class="input" id="regDateFilter" type="date">
+          <button class="btn btn-ghost btn-small" id="regSearchBtn" type="button">НАЙТИ</button>
+        </div>
+        <div id="adminRegsState" class="catalog-state" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>УЧАСТНИК</th>
+                <th>МЕРОПРИЯТИЕ</th>
+                <th>ДАТА ЗАПИСИ</th>
+                <th>СТАТУС</th>
+                <th>ДЕЙСТВИЕ</th>
+              </tr>
+            </thead>
+            <tbody id="adminRegsBody"></tbody>
+          </table>
+        </div>
+        <div class="pagination" id="adminRegsPagination"></div>
+      </div>
+    </div>
+
+    <!-- CATALOGS TAB -->
+    <div class="admin-panel" id="tab-catalogs" style="display:none">
+      <div class="admin-split">
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <h2 class="card-title">Категории</h2>
+              <p class="card-subtitle">Справочник категорий мероприятий.</p>
+            </div>
+          </div>
+          <form class="form form--inline" id="categoryForm">
+            <input type="hidden" id="categoryId">
+            <input class="input" id="categoryName" placeholder="Название категории" required>
+            <button class="btn btn-primary btn-small" type="submit" id="categorySubmit">СОХРАНИТЬ</button>
+            <button class="btn btn-ghost btn-small" type="button" id="categoryReset">СБРОС</button>
+          </form>
+          <div class="form-message" id="categoryMessage" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>НАЗВАНИЕ</th><th>SLUG</th><th>ДЕЙСТВИЯ</th></tr></thead>
+              <tbody id="categoriesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <div>
+              <h2 class="card-title">Площадки</h2>
+              <p class="card-subtitle">Справочник площадок фестиваля.</p>
+            </div>
+          </div>
+          <form class="form" id="venueForm">
+            <input type="hidden" id="venueId">
+            <div class="field">
+              <label class="field-label" for="venueName">НАЗВАНИЕ</label>
+              <input class="input" id="venueName" required placeholder="Название площадки">
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="field-label" for="venueCity">ГОРОД</label>
+                <input class="input" id="venueCity" placeholder="Москва" value="Москва">
+              </div>
+              <div class="field">
+                <label class="field-label" for="venueAddress">АДРЕС</label>
+                <input class="input" id="venueAddress" required placeholder="Адрес">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary btn-small" type="submit" id="venueSubmit">СОХРАНИТЬ</button>
+              <button class="btn btn-ghost btn-small" type="button" id="venueReset">СБРОС</button>
+            </div>
+          </form>
+          <div class="form-message" id="venueMessage" aria-live="polite"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>ПЛОЩАДКА</th><th>АДРЕС</th><th>ДЕЙСТВИЯ</th></tr></thead>
+              <tbody id="venuesBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS TAB -->
+    <div class="admin-panel" id="tab-stats" style="display:none">
+      <div class="stats-grid" id="statsCards">
+        <div class="stat-card"><span class="stat-card-label">МЕРОПРИЯТИЙ</span><span class="stat-card-value" id="statEvents">—</span></div>
+        <div class="stat-card"><span class="stat-card-label">АКТИВНЫХ ЗАПИСЕЙ</span><span class="stat-card-value" id="statRegs">—</span></div>
+        <div class="stat-card"><span class="stat-card-label">ПОСЕТИТЕЛЕЙ</span><span class="stat-card-value" id="statUsers">—</span></div>
+        <div class="stat-card"><span class="stat-card-label">ЗАПИСЕЙ ЗА 7 ДНЕЙ</span><span class="stat-card-value" id="statWeek">—</span></div>
+      </div>
+
+      <div class="admin-split admin-split--equal">
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h2 class="card-title">Топ-5 популярных мероприятий</h2>
+            <p class="card-subtitle">По числу подтверждённых записей (GROUP BY).</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>МЕРОПРИЯТИЕ</th><th>ЗАПИСЕЙ</th><th>ВМЕСТИМОСТЬ</th></tr></thead>
+              <tbody id="topEventsBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-head">
+            <h2 class="card-title">Заполняемость мероприятий</h2>
+            <p class="card-subtitle">Процент занятых мест по каждому мероприятию.</p>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>МЕРОПРИЯТИЕ</th><th>ЗАНЯТО</th><th>%</th></tr></thead>
+              <tbody id="occupancyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="admin-panel" id="tab-settings" style="display:none">
+      <div class="admin-card admin-card--narrow">
+        <div class="admin-card-head">
+          <h2 class="card-title">Настройки сайта</h2>
+          <p class="card-subtitle">Значения хранятся в базе и меняются без правки кода. Используются в шапке/подвале сайта.</p>
+        </div>
+        <form class="form" id="settingsForm">
+          <div class="field">
+            <label class="field-label" for="settingFestivalName">НАЗВАНИЕ ФЕСТИВАЛЯ</label>
+            <input class="input" id="settingFestivalName" name="festival_name">
+          </div>
+          <div class="field">
+            <label class="field-label" for="settingFestivalDates">ДАТЫ ФЕСТИВАЛЯ (ПОКАЗЫВАЮТСЯ В ПОДВАЛЕ)</label>
+            <input class="input" id="settingFestivalDates" name="festival_dates" placeholder="Например: 10–11 июля 2026">
+          </div>
+          <div class="field">
+            <label class="field-label" for="settingFestivalCity">ГОРОД</label>
+            <input class="input" id="settingFestivalCity" name="festival_city">
+          </div>
+          <div class="form-message" id="settingsMessage" aria-live="polite"></div>
+          <button class="btn btn-primary" type="submit">СОХРАНИТЬ НАСТРОЙКИ</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{> _footer.html}}

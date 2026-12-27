@@ -1,80 +1,72 @@
-# Little Amps — Style Reference
-> vinyl record sleeve in afternoon sun. Cream paper, burnt-orange ink, a single dusty blue stamp, every label set in monospace — the interface behaves like a printed coffee zine: tactile, editorial, never sterile.
+# Miranda — Style Reference
+> Old-world broadsheet on warm cream — newspaper editorial for the digital age.
 
 **Theme:** light
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-Little Amps is a warm analog coffee-shop world: cream-paper canvas, rich espresso-brown type, and burnt-orange accents that feel like sun-faded label ink. The interface reads like a printed zine or vinyl insert — a custom chunky display serif handles headlines while monospaced type (Necto Mono, Roboto Mono) labels everything that is structural: nav, buttons, prices, dates, callouts. Photography is documentary and tactile (hands on records, café counters, coffee cherries) and anchors every section. Color is sparse but decisive: a single vivid red-orange does the work of links and highlights, a dusty blue and marigold yellow appear as quiet secondary signals. Surfaces are flat, borders are hairline warm-taupe lines, and radius stays small (3–8px) — the aesthetic is curated and editorial, not soft or rounded.
+A vintage broadsheet portfolio rendered on warm parchment stock. Near-black ink dominates text, borders, and large editorial banners; the cream canvas stays quiet and matte, never clinical. Display type is the brand: enormous custom serifs (Canopee, Germgoth) with negative tracking and sub-1.0 line-heights so letters collide and bleed into one another, mimicking woodblock print and 19th-century poster lettering. One warm ember-orange accent appears sparingly — a stamp, a star icon — like a hand-stamped seal. Components stay flat and borderless; depth comes from contrast, not shadow. Layout reads like a zine or newspaper spread: oversized headline banners intercut with tight three-column project grids and full-bleed illustrations.
 
 ## Tokens — Colors
 
 | Name | Value | Token | Role |
 |------|-------|-------|------|
-| Espresso | `#522c25` | `--color-espresso` | Primary text, icons, card borders, nav, footer, input fields — the structural dark that holds every screen together, warm rather than black to stay on-brand with roasted coffee |
-| Burnt Orange | `#c03001` | `--color-burnt-orange` | Filled action buttons, active links, key highlights, badge fills — the single vivid accent that makes interactive elements feel switched on against the cream canvas |
-| Amber Ink | `#c46500` | `--color-amber-ink` | Secondary accent for emphasized text, hover states, and warm callouts — a slightly darker orange that pairs with Burnt Orange for tonal depth |
-| Marigold Wash | `#febf6f` | `--color-marigold-wash` | Soft highlight backgrounds, tag fills, and decorative washes — used sparingly to add warm sunlight moments inside otherwise neutral layouts |
-| Dusty Blue | `#89b4ca` | `--color-dusty-blue` | Cool counter-accent for secondary buttons, link backgrounds, and color variety — the only blue in the system, it reads as a quiet companion to the warm palette |
-| Cream Paper | `#fff9f2` | `--color-cream-paper` | Page canvas, card surfaces, button fills, input backgrounds — the base layer of every screen, warm off-white that replaces pure white |
-| Linen Beige | `#f6ede3` | `--color-linen-beige` | Card backgrounds, section surfaces, image borders, body borders — one step deeper than canvas, creates gentle layered surfaces without elevation |
-| Taupe Hairline | `#e6dad4` | `--color-taupe-hairline` | Hairline dividers, card borders, nav separators, subtle structural lines — the only border color most components need |
-| Sandstone | `#cbbbb4` | `--color-sandstone` | Muted card backgrounds, soft surface fills, disabled surface states — a warm gray-taupe for low-emphasis panels |
-| Coffee Dust | `#977e77` | `--color-coffee-dust` | Muted body text, helper text, low-emphasis copy — warm brown-gray that fades into the cream without disappearing |
+| Parchment | `#e2dedb` | `--color-parchment` | Page background, image matte areas — the warm stock everything else is printed on |
+| Bone Cream | `#cdc6be` | `--color-bone-cream` | Card surfaces, secondary panels, subtle inset backgrounds slightly darker than parchment |
+| Ink Black | `#1d1d1b` | `--color-ink-black` | Body text, nav links, borders, large display banner fills, icon strokes — the near-black that carries every contrast-critical role |
+| Charcoal | `#69645f` | `--color-charcoal` | Muted secondary text, subdued borders, quiet typographic accents |
+| Pure Black | `#000000` | `--color-pure-black` | Card outline emphasis, deepest fills, highest-contrast border work on cream surfaces |
+| Ember Orange | `#c03f13` | `--color-ember-orange` | Stamp illustrations, star icon accent, occasional seal/sticker color — the single chromatic punctuation in an otherwise monochrome system |
 
 ## Tokens — Typography
 
-### Little Amps — Custom display serif for brand wordmark, section headlines, and large editorial titles. Heavy negative tracking (-0.10em) at 41–51px creates a tight, chunky retro-poster feel. The heaviest typographic element on every page and the signature voice of the brand. · `--font-little-amps`
-- **Substitute:** Recoleta, Canela, or DM Serif Display
+### Editorial New — Body text, nav, links, card descriptions, smaller headings — the workhorse serif · `--font-editorial-new`
+- **Substitute:** Tiempos Text or Source Serif 4
+- **Weights:** 300
+- **Sizes:** 16px, 17px, 19px, 20px, 24px, 29px, 31px, 32px, 37px, 86px
+- **Line height:** 0.93, 1.08, 1.11, 1.15, 1.16, 1.18, 1.20, 1.25, 1.27, 1.33, 1.36
+- **Letter spacing:** -0.0400em to -0.0100em; tighter at larger sizes
+- **Role:** Body text, nav, links, card descriptions, smaller headings — the workhorse serif
+
+### Canopee — Display headlines and section titles — the signature font for oversize banners (MIRANDA, WEBSITE, INTERACTIVE ARTIST!) · `--font-canopee`
+- **Substitute:** Migra or Bodoni Moda at heavy weight
+- **Weights:** 400
+- **Sizes:** 17px, 20px, 22px, 23px, 32px, 43px, 65px, 72px, 86px, 109px, 112px, 118px, 122px, 202px, 212px, 366px, 432px, 446px, 533px
+- **Line height:** 0.71, 0.73, 0.77, 0.78, 0.79, 0.81, 0.91, 1.00, 1.25
+- **Letter spacing:** -0.0890em to -0.0070em; extreme tightening at display sizes
+- **Role:** Display headlines and section titles — the signature font for oversize banners (MIRANDA, WEBSITE, INTERACTIVE ARTIST!)
+
+### Domaine Display — Mid-weight display headings, body emphasis, secondary hero text — bridges Editorial New's restraint and Canopee's drama · `--font-domaine-display`
+- **Substitute:** Playfair Display or GT Super
 - **Weights:** 500
-- **Sizes:** 20px, 22px, 41px, 45px, 50px, 51px
-- **Line height:** 0.80–1.00
-- **Letter spacing:** -0.10em
-- **Role:** Custom display serif for brand wordmark, section headlines, and large editorial titles. Heavy negative tracking (-0.10em) at 41–51px creates a tight, chunky retro-poster feel. The heaviest typographic element on every page and the signature voice of the brand.
+- **Sizes:** 20px, 22px, 32px, 65px, 72px, 86px, 109px, 118px, 122px, 446px
+- **Line height:** 0.73, 0.78, 0.79, 0.91, 1.00
+- **Letter spacing:** -0.0600em to -0.0200em
+- **Role:** Mid-weight display headings, body emphasis, secondary hero text — bridges Editorial New's restraint and Canopee's drama
 
-### Inclusive Sans — Primary body and UI text. Used for descriptions, paragraphs, and most readable content. Consistent 0.05em positive tracking gives a slightly looser, zine-like feel. The workhorse — appears in nearly every context. · `--font-inclusive-sans`
-- **Substitute:** Inter, Work Sans, or Public Sans
+### Germgoth — Rare gothic/blackletter accent — used for occasional impact moments that need medieval or poster-poster weight · `--font-germgoth`
+- **Substitute:** Pirata One or IM Fell English
 - **Weights:** 400
-- **Sizes:** 12px, 13px, 14px, 15px, 16px
-- **Line height:** 1.00–1.60
-- **Letter spacing:** 0.05em
-- **Role:** Primary body and UI text. Used for descriptions, paragraphs, and most readable content. Consistent 0.05em positive tracking gives a slightly looser, zine-like feel. The workhorse — appears in nearly every context.
-
-### Necto Mono — Labels, buttons, navigation, dates, prices, and all structural metadata. Tighter line-heights (0.80–1.20) and monospaced forms make it feel like stamped or typewriter-set type. 0.05em tracking is the system-wide small-caps standard. · `--font-necto-mono`
-- **Substitute:** JetBrains Mono, IBM Plex Mono, or Space Mono
-- **Weights:** 400, 500
-- **Sizes:** 10px, 12px, 13px, 14px, 16px
-- **Line height:** 0.80–1.20
-- **Letter spacing:** 0.05em
-- **Role:** Labels, buttons, navigation, dates, prices, and all structural metadata. Tighter line-heights (0.80–1.20) and monospaced forms make it feel like stamped or typewriter-set type. 0.05em tracking is the system-wide small-caps standard.
-
-### Roboto Mono — Secondary monospaced text for code-like or technical labels, supplementing Necto Mono in body and data contexts. · `--font-roboto-mono`
-- **Substitute:** Roboto Mono, Space Mono, or IBM Plex Mono
-- **Weights:** 400
-- **Sizes:** 14px, 16px
-- **Line height:** 1.10
-- **Letter spacing:** -0.02em to 0.05em
-- **Role:** Secondary monospaced text for code-like or technical labels, supplementing Necto Mono in body and data contexts.
-
-### GTStandard-M — Rare body fallback — appears in minimal contexts. · `--font-gtstandard-m`
-- **Substitute:** Söhne, Inter, or system-ui
-- **Weights:** 400
-- **Sizes:** 16px
-- **Line height:** 1.50
-- **Letter spacing:** normal
-- **Role:** Rare body fallback — appears in minimal contexts.
+- **Sizes:** 158px
+- **Line height:** normal
+- **Letter spacing:** -0.0040em
+- **Role:** Rare gothic/blackletter accent — used for occasional impact moments that need medieval or poster-poster weight
 
 ### Type Scale
 
 | Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
 |------|--------|--------|------|-------------|----------------|-------|
-| caption | — | — | 10px | 1.1 | 0.5px | `--text-caption` |
-| body | — | — | 14px | 1.6 | 0.7px | `--text-body` |
-| heading-sm | — | — | 20px | 1 | -2px | `--text-heading-sm` |
-| heading | — | — | 22px | 1 | -2.2px | `--text-heading` |
-| display | — | — | 50px | 0.85 | -5px | `--text-display` |
+| caption | — | — | 14px | 1.18 | -0.27px | `--text-caption` |
+| body-sm | — | — | 16px | 1.27 | -0.16px | `--text-body-sm` |
+| subheading | — | — | 22px | 1.18 | -0.55px | `--text-subheading` |
+| heading-sm | — | — | 32px | 1.11 | -0.96px | `--text-heading-sm` |
+| heading | — | — | 65px | 0.91 | -2.08px | `--text-heading` |
+| heading-lg | — | — | 122px | 0.79 | -4.88px | `--text-heading-lg` |
+| display | — | — | 446px | 0.73 | -22.3px | `--text-display` |
 
 ## Tokens — Spacing & Shapes
+
+**Base unit:** 4px
 
 **Density:** comfortable
 
@@ -83,189 +75,166 @@ Little Amps is a warm analog coffee-shop world: cream-paper canvas, rich espress
 | Name | Value | Token |
 |------|-------|-------|
 | 4 | 4px | `--spacing-4` |
-| 5 | 5px | `--spacing-5` |
-| 6 | 6px | `--spacing-6` |
 | 7 | 7px | `--spacing-7` |
-| 8 | 8px | `--spacing-8` |
 | 10 | 10px | `--spacing-10` |
 | 12 | 12px | `--spacing-12` |
 | 14 | 14px | `--spacing-14` |
-| 15 | 15px | `--spacing-15` |
-| 16 | 16px | `--spacing-16` |
-| 20 | 20px | `--spacing-20` |
+| 17 | 17px | `--spacing-17` |
 | 22 | 22px | `--spacing-22` |
-| 24 | 24px | `--spacing-24` |
-| 30 | 30px | `--spacing-30` |
+| 28 | 28px | `--spacing-28` |
+| 29 | 29px | `--spacing-29` |
 | 36 | 36px | `--spacing-36` |
-| 90 | 90px | `--spacing-90` |
+| 43 | 43px | `--spacing-43` |
+| 58 | 58px | `--spacing-58` |
+| 65 | 65px | `--spacing-65` |
+| 115 | 115px | `--spacing-115` |
 
 ### Border Radius
 
 | Element | Value |
 |---------|-------|
-| cards | 8px |
-| badges | 3px |
-| images | 8px |
-| inputs | 3px |
-| buttons | 3px |
+| tags | 2.88px |
+| cards | 11.52px |
+| images | 0px |
+| buttons | 2.88px |
+
+### Shadows
+
+| Name | Value | Token |
+|------|-------|-------|
+| sm | `rgba(29, 29, 27, 0.2) -4px 4px 6px 0px` | `--shadow-sm` |
+| sm-2 | `rgba(29, 29, 27, 0.2) -5px 3px 6px 0px` | `--shadow-sm-2` |
 
 ### Layout
 
-- **Page max-width:** 1200px
-- **Section gap:** 40-64px
-- **Card padding:** 24-36px
-- **Element gap:** 6-12px
+- **Page max-width:** 1440px
+- **Section gap:** 43px
+- **Card padding:** 24px
+- **Element gap:** 14px
 
 ## Components
 
-### Filled Action Button
-**Role:** Primary CTA — Shop, Read More, Listen Now, Quick View
+### Editorial Header Bar
+**Role:** Top navigation strip
 
-Solid Burnt Orange (#c03001) background, Cream Paper (#fff9f2) text, 3px radius, Necto Mono at 12–14px weight 400, 0.05em tracking, uppercase. Padding 10px 12px. Small, tight, stamp-like. The button reads as a printed label, not a pill.
+Full-width Parchment (#e2dedb) bar with location label left ('Amsterdam, NL'), centered brand name in Editorial New 19-20px weight 300, and hamburger icon right. 1px Ink Black border-bottom for hairline separation.
 
-### Ghost Outline Button
-**Role:** Secondary action — border-only variants
+### Project Grid Card
+**Role:** Work showcase tile
 
-Transparent background, Espresso (#522c25) 1px border, Espresso text, 3px radius, Necto Mono 12–14px uppercase. Padding 6–10px vertical. Used when a filled orange button would compete with a primary on the same screen.
+3-column grid card. Thumbnail image with 0px radius fills top. Below: project title in Editorial New 20px weight 300, a 2.88px-radius square NEW badge in Ember Orange (#c03f13) with white text, and a 2-3 line description in Editorial New 16-17px. No card border; separation comes from whitespace alone.
 
-### Navigation Link
-**Role:** Top nav menu items: SHOP, ABOUT, WHOLESALE, COMMUNITY BOARD, CONTACT
+### Display Banner Block
+**Role:** Hero/section divider
 
-Necto Mono 12–14px weight 400, 0.05em tracking, uppercase, Espresso (#522c25) text. No background. Small dropdown caret next to SHOP. Aligned in a single horizontal row centered in the header.
+Full-width Ink Black (#1d1d1b) rectangle spanning the page with oversize Canopee text in Parchment (#e2dedb). Text sizes 202-533px, line-height 0.71-0.79 so letters nearly touch. Negative letter-spacing up to -0.089em. This is the system's most recognizable pattern.
 
-### Hero Brand Block
-**Role:** Brand lockup overlaid on hero image
+### NEW Badge
+**Role:** Project freshness tag
 
-Little Amps display serif at 45–51px weight 500, -0.10em tracking, in Burnt Orange (#c03001). Two lines: brand name stacked over a small decorative line-art icon (espresso machine or coffee bag). Positioned top-left of the hero image with generous padding.
+Small square 2.88px-radius tag, Ember Orange (#c03f13) background, Editorial New 12-14px weight 300 white text. Sits inline with project title.
 
-### Product Card
-**Role:** E-commerce product tile — Friend Blend shown
+### Portrait Illustration Card
+**Role:** Large artwork showcase
 
-Linen Beige (#f6ede3) background, 8px radius, product image framed with 8px radius and hairline border. Below image: product name in Inclusive Sans 16px Espresso, price in Necto Mono, tasting notes in Coffee Dust (#977e77), roast level bar, and a Dusty Blue (#89b4ca) Quick View button at 3px radius. Padding 24–36px.
+Full-bleed digital illustration with tight cropping. No border, no radius. Caption sits below in Canopee or Domaine Display at 43-86px, line-height 0.91-0.79, weight 400-500. The illustration does the heavy lifting; type acts as a placard.
 
-### Editorial Card
-**Role:** Community Board / blog post tile
+### Drop Cap Bio Block
+**Role:** Author introduction
 
-Cream Paper (#fff9f2) background, Taupe Hairline (#e6dad4) 1px border, 8px radius. Image on top (8px radius), then date in Necto Mono 10–12px, title in Little Amps serif 20–22px -0.10em, excerpt in Inclusive Sans 14px Coffee Dust, and a filled Burnt Orange Read More button at 3px radius.
+Two-column intro: left column opens with a large Canopee drop cap (the brand's first letter) at 86px+, then Editorial New body text. Right column holds a larger Canopee headline ('CREATIVE DEVELOPER BASED IN AMSTERDAM, NL.') at 65-72px. The drop cap is the only typographic flourish in body text.
 
-### Horizontal Scroll Carousel
-**Role:** Community Board and product sliders
+### Stamp Seal Illustration
+**Role:** Decorative editorial accent
 
-Row of 4–5 cards with consistent 14–16px gaps. Small circular prev/next arrow buttons (12px) in the top-right corner. No visible scrollbar — navigation is icon-only.
+Perforated-edge postage-stamp rectangle at 11.52px radius, off-white interior with Ember Orange sunburst graphic, handwritten signature line, and two metadata rows ('NAME', 'BIRTH') in tiny Editorial New caps. Functions as a signature mark, not a functional UI element.
 
-### Header / Nav Bar
-**Role:** Site-wide top navigation
+### Three-Column Section Header
+**Role:** Featured work intro
 
-Cream Paper (#fff9f2) background, thin Taupe Hairline (#e6dad4) 1px bottom border. Brand wordmark logo on the left (lowercase custom mark), centered nav links in Necto Mono uppercase, right-aligned Account dropdown and Cart counter. Height approximately 64–80px.
+Left card: image. Center card: massive Canopee heading ('ALL WORK!') in 65-86px with short Editorial New subhead. Right card: image. Visual rhythm of image-type-image. Center column centered.
 
-### Date Stamp
-**Role:** Article and post publication dates
+### Text Link with Underline
+**Role:** Inline navigation/CTA
 
-Necto Mono 10–12px weight 400, 0.05em tracking, Coffee Dust (#977e77) text. Dot-separated format (e.g. '06.03.2026'). Sits above titles in editorial cards.
+Editorial New 16-19px weight 300, Ink Black (#1d1d1b) color, 1px underline offset 3px. Hover darkens to Pure Black. No background fill, no button shape — editorial hyperlinks stay as text.
 
-### Tasting Notes Bar
-**Role:** Flavor profile indicator on product pages
+### Project Metadata Row
+**Role:** Work card footer detail
 
-Three small monospace labels (Roastness, Acidity, Complexity) with circular dot indicators below each, in Necto Mono 10–12px Espresso. A horizontal scale bar below shows roast level (e.g. Medium Roast) in Inclusive Sans 14px.
-
-### Hero Image Banner
-**Role:** Full-bleed top-of-page photography
-
-Edge-to-edge lifestyle or product photography (record player, café interior) on Cream Paper canvas. No overlay, no gradient — the image IS the hero. Often paired with the Hero Brand Block in the top-left corner.
-
-### Decorative Line-Art Icon
-**Role:** Small brand mark and section accents (duck, espresso machine, coffee bag)
-
-Espresso (#522c25) or Burnt Orange (#c03001) 1–2px stroke, no fill, approximately 24–40px. Hand-drawn illustrative style — appears next to headlines and as the brand mascot in the header logo.
-
-### Slider Counter
-**Role:** Carousel position indicator (01 — 03)
-
-Necto Mono 10–12px in the bottom-right of carousels. Format: current slide number, em-dash, total slides, flanked by small prev/next arrow buttons.
-
-### Shop All Pill Button
-**Role:** Section transition link at bottom of carousels
-
-Small Burnt Orange filled button with Cream Paper text at 3px radius. Necto Mono 12px uppercase, tight padding (8–10px vertical). Appears at the bottom-left of each major carousel section.
+Single-line row of Editorial New 14-16px caption text in Charcoal (#69645f) below project description, listing role/agency/year. Acts as a byline.
 
 ## Do's and Don'ts
 
 ### Do
-- Use Little Amps serif for all display headlines at 20–51px with -0.10em tracking — it is the only voice that signals brand identity.
-- Set all UI labels, nav, buttons, dates, and prices in Necto Mono uppercase with 0.05em tracking — this monospace voice IS the structural system.
-- Default page background to Cream Paper (#fff9f2) and use Linen Beige (#f6ede3) for the next surface up — never use pure white.
-- Use Burnt Orange (#c03001) as the single filled action color; keep all primary CTAs on a 3px radius for a printed-label feel.
-- Hairline all borders at 1px in Taupe Hairline (#e6dad4) — never use heavy shadows or thick borders.
-- Use Coffee Dust (#977e77) for any muted, secondary, or helper text — never use plain gray.
-- Pair full-bleed documentary photography with the Hero Brand Block in the top-left corner; let the image do the atmosphere.
+- Use Canopee at 200px+ for any section-divider banner — display sizes below 122px lose the system's defining character
+- Set line-height below 0.85 on all Canopee display text so letters crowd and nearly collide; this is the signature, not a bug
+- Pair every project card with a 2.88px-radius square NEW badge in Ember Orange (#c03f13) — the badge is the only chromatic note in a monochrome page
+- Use Editorial New weight 300 exclusively for body, nav, and small headings — heavier weights break the editorial restraint
+- Let images bleed to the card edge with 0px radius; sharp corners are part of the broadsheet language
+- Keep the page background Parchment (#e2dedb) and card surfaces Bone Cream (#cdc6be) — never introduce a white or cool gray
+- Use negative letter-spacing on all Canopee and Domaine Display headings; positive tracking destroys the printed-poster feel
 
 ### Don't
-- Don't use pure black, pure white, or blue-gray system neutrals — the palette is warm and coffee-toned throughout.
-- Don't use large border-radius (pill shapes, 16px+, fully rounded) — the system is sharp-cornered at 3–8px.
-- Don't use heavy drop shadows or elevation effects — depth comes from surface color shifts, not shadows.
-- Don't set body or paragraph text in display serif or monospace — Inclusive Sans is the only body face.
-- Don't introduce additional accent colors — the system is disciplined: one vivid orange, one amber, one marigold, one dusty blue.
-- Don't use bright pure red, green, or blue for state semantics — the warm palette rewrites these into Espresso and Burnt Orange.
-- Don't use Inter, Helvetica, or system-ui for branding moments — the custom display serif and monospace pairing is non-negotiable.
+- Do not introduce gradients, glassmorphism, or modern blur effects — this is a 1890s broadsheet, not 2024 SaaS
+- Do not use border-radius above 12px on any element — sharp geometry defines the print aesthetic
+- Do not add more than one chromatic accent — the Ember Orange only works because the rest is monochrome
+- Do not center-align body text longer than two lines; flush-left only for paragraphs
+- Do not use shadows for general depth; reserve the directional ink-color shadow for project cards only
+- Do not substitute system sans-serifs (Inter, Helvetica) for any of the four custom faces — the serif/gothic mix is load-bearing
+- Do not use line-height above 1.0 on display headings — open spacing kills the compressed woodblock feel
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 1 | Cream Paper | `#fff9f2` | Page canvas and default background |
-| 2 | Linen Beige | `#f6ede3` | Card surfaces, section bands, image frames |
-| 3 | Sandstone | `#cbbbb4` | Muted panel fills, secondary card surfaces |
+| 0 | Parchment | `#e2dedb` | Page background |
+| 1 | Bone Cream | `#cdc6be` | Card and panel surface |
+| 2 | Ink Black | `#1d1d1b` | Full-width display banner fill |
+| 3 | Pure Black | `#000000` | Deepest card border emphasis |
 
 ## Elevation
 
-The system deliberately avoids drop shadows. Depth is communicated through three flat cream/beige surface levels (Cream Paper → Linen Beige → Sandstone) and 1px hairline borders in Taupe Hairline. Components float through color layering, not shadow. This keeps the aesthetic flat, editorial, and zine-like — consistent with the printed-label and vinyl-sleeve metaphor.
+- **Project Card:** `rgba(29, 29, 27, 0.2) -4px 4px 6px 0px`
+- **Portrait Card:** `rgba(29, 29, 27, 0.2) -5px 3px 6px 0px`
 
 ## Imagery
 
-Photography is documentary, tactile, and lifestyle-led: hands touching record players, café counter scenes with baristas and customers, raw coffee cherries in hands, vinyl records, coffee bag packaging. Treatment is warm and slightly desaturated, matching the cream-and-espresso palette. Images are full-bleed at the hero level but contained in 8px-radius frames within cards. No stock photography, no abstract gradients, no 3D renders. Illustrations are minimal line-art icons (espresso machine, coffee bag, duck mascot) in 1–2px Espresso or Burnt Orange strokes — hand-drawn, never geometric. Imagery occupies roughly 40–50% of page real estate and carries the brand atmosphere more than typography or color alone.
+Digital illustration dominates over photography. Portrait subjects are stylized semi-realistic digital paintings with dramatic lighting (rim-lit faces, saturated backgrounds, painterly texture). Project thumbnails lean toward moody interior photography (warm wood, cool blue retail spaces). Illustrations are tightly cropped, often filling the full card width, with no border or padding buffer. One Ember Orange graphic accent (stamp sunburst) appears as a decorative seal. The overall treatment feels like a curated magazine spread — every image is art-directed, never stock.
 
 ## Layout
 
-Page model is centered max-width (~1200px) on a full-bleed Cream Paper canvas, with content comfortably contained rather than edge-to-edge except for the hero image. The hero pattern is a full-bleed documentary photograph (record player / café interior) with the brand lockup overlaid in the top-left corner, followed by a horizontal nav bar pinned below the image. Section rhythm alternates between editorial text blocks (centered or left-aligned headlines over short paragraph copy) and image-heavy carousels (Community Board, product grids). Card grids use 3–4 columns on desktop with 14–16px gaps. Content density is comfortable — generous breathing room between sections (40–64px), with small tight internal padding. Navigation is a single horizontal bar with no sidebar or mega-menu. Carousels include small icon-only prev/next controls and a numeric position counter.
+Full-bleed page with max-width ~1440px centered. The top opens with a thin header bar, then a three-column 'featured work' strip (image, type, image). A full-width Ink Black display banner (MIRANDA) crashes through the middle, acting as a typographic section break. Below: alternating two-column and three-column blocks of project cards and portrait illustrations, each separated by generous 43px vertical rhythm. Another full-width banner (WEBSITE) punctuates the lower half. The footer is a simple two-column text block. Navigation is minimal — a single hamburger icon top-right, no persistent nav bar. The grid is consistent: always 3 equal columns at the top tier, breaking into 2 or 1 for illustrative sections. Vertical spacing is comfortable but not airy; the density feels curated, not sparse.
 
 ## Agent Prompt Guide
 
 **Quick Color Reference**
-- canvas: #fff9f2
-- card surface: #f6ede3
-- text: #522c25
-- muted text: #977e77
-- border: #e6dad4
-- accent: #c03001
-- primary action: #c03001 (filled action)
+- background: #e2dedb (Parchment)
+- surface/card: #cdc6be (Bone Cream)
+- text: #1d1d1b (Ink Black)
+- border: #1d1d1b or #000000
+- accent: #c03f13 (Ember Orange)
+- primary action: #1d1d1b (filled action)
 
 **Example Component Prompts**
 
-1. *Editorial Card*: Cream Paper (#fff9f2) background, Taupe Hairline (#e6dad4) 1px border, 8px radius. Image at top with 8px radius. Date in Necto Mono 10px Coffee Dust (#977e77), 0.05em tracking, format '06.03.2026'. Title in Little Amps serif 22px weight 500, Espresso (#522c25), -2.2px tracking. Body excerpt in Inclusive Sans 14px Coffee Dust. Filled Read More button: Burnt Orange (#c03001) background, Cream Paper text, 3px radius, Necto Mono 12px uppercase, 10px 12px padding.
+1. *Full-width display banner*: Ink Black (#1d1d1b) rectangle spanning 1440px, height auto. Inside, the word 'MIRANDA' in Canopee 446px, weight 400, color #e2dedb, line-height 0.73, letter-spacing -22.3px. Letters should nearly touch.
 
-2. *Product Card*: Linen Beige (#f6ede3) background, 8px radius. Product image framed at 8px radius. Name in Inclusive Sans 16px Espresso. Price in Necto Mono 13px Amber Ink (#c46500). Tasting notes in Inclusive Sans 14px Coffee Dust. Roast level bar: 1px Taupe Hairline line with filled segment in Espresso. Quick View button: Dusty Blue (#89b4ca) background, Cream Paper text, 3px radius, Necto Mono 12px uppercase.
+2. *Project card*: Bone Cream (#cdc6be) surface, no visible border, 24px internal padding. Top: full-width image at 0px radius. Below: 'AVRO&KO' in Editorial New 20px weight 300 color #1d1d1b, followed by a 2.88px-radius square badge (background #c03f13, text 'NEW' in Editorial New 12px weight 300 color #e2dedb). Description in Editorial New 16px weight 300 color #1d1d1b, line-height 1.27.
 
-3. *Hero Brand Block*: Little Amps display serif at 50px weight 500, Burnt Orange (#c03001), -5px tracking, two lines left-aligned. Small line-art coffee bag icon (24px, Espresso stroke) positioned to the right of the second line. Padding 32px from top-left of hero image.
+3. *Portrait illustration block*: Two-column layout. Left: a vertical digital painting illustration filling the column, 0px radius. Right: 'DIGITAL ART DIRECTOR / INTERACTIVE DESIGNER' in Canopee 86px weight 400, color #1d1d1b, line-height 0.91, letter-spacing -2.08px.
 
-4. *Nav Bar*: Cream Paper (#fff9f2) background, 1px Taupe Hairline bottom border, height 72px. Brand wordmark logo at left (lowercase custom mark, Little Amps serif 20px Espresso). Center: nav items in Necto Mono 13px uppercase Espresso, 0.05em tracking, 24px gaps: SHOP ▾, ABOUT, WHOLESALE, COMMUNITY BOARD, CONTACT. Right: ACCOUNT ▾ and CART 0 in same style.
+4. *Editorial header bar*: Parchment (#e2dedb) background, 1px Ink Black (#1d1d1b) bottom border. Left: 'Amsterdam, NL' in Editorial New 19px weight 300. Center: 'The Niccolò Portfolio' in Editorial New 19px weight 300. Right: hamburger icon (3 horizontal Ink Black lines).
 
-5. *Ghost Outline Button*: Transparent background, 1px Espresso (#522c25) border, 3px radius. Text in Necto Mono 13px weight 500 Espresso, 0.05em tracking, uppercase. Padding 8px 14px. Use for secondary actions when a filled Burnt Orange button is already on screen.
-
-## Typography Pairing Logic
-
-The system uses a strict three-font hierarchy: Little Amps (custom display serif) speaks only at the brand and headline level — 20px and up, always in Espresso or Burnt Orange. Necto Mono handles everything structural and metadata: nav, buttons, dates, prices, labels — always uppercase, always 0.05em tracking, always between 10–16px. Inclusive Sans is the only body face, set at 13–16px with 0.05em tracking. Roboto Mono appears as a secondary monospace for data contexts. Never let display serif and monospace appear in the same line of body copy — they serve separate emotional registers.
-
-## Color Behavior Rules
-
-Color is rationed, not decorated. Cream Paper is the default for 80% of surface area. Linen Beige appears only inside cards or section bands. Burnt Orange (#c03001) is the single filled-button color and should appear at most 1–2 times per viewport. Amber Ink (#c46500) is for text emphasis only, not backgrounds. Marigold Wash (#febf6f) and Dusty Blue (#89b4ca) are seasonal or secondary accents — never use both in the same component. Espresso (#522c25) is the only structural dark and handles all text, borders, and icons.
+5. *Stamp seal accent*: 11.52px-radius perforated-edge rectangle, background #e2dedb, with an Ember Orange (#c03f13) sunburst icon, a signature line, and two tiny text rows ('NAME Niccolò Miranda' / 'BIRTH 18/10/1995') in Editorial New 11px.
 
 ## Similar Brands
 
-- **Blue Bottle Coffee** — Same documentary café photography on cream/off-white canvas with a single dark accent for text and one warm accent for CTAs
-- **Sey Coffee** — Editorial zine-like layout with monospaced labels, tight corners, and warm coffee-toned palette replacing standard neutrals
-- **Onyx Coffee Lab** — Heavy use of monospaced typography for technical metadata (roast dates, origins, scores) and flat surfaces without shadows
-- **Stumptown Coffee** — Warm cream canvas, burnt-orange accent, and lifestyle photography that leads the page rather than supporting it
-- **Counter Culture Coffee** — Editorial grid system with strong typographic hierarchy, small-radius buttons, and a restrained warm palette with one vivid accent
+- **Locomotive (locomotive.ca)** — Same broadsheet editorial typography with extreme display sizes and tight letter-spacing on a cream/warm background
+- **Pentagram portfolio pages** — Newspaper-grid layouts, oversize serif headlines bleeding off cards, monochrome with single chromatic stamp accent
+- **Rauno Freiberg (raunofreiberg.com)** — Custom display faces, sharp-cornered image cards, generous whitespace on warm neutral canvas
+- **Resn (resn.co.nz)** — Playful experimental portfolio that uses oversize custom type as architectural elements rather than body copy
+- **Frank Chimero** — Editorial portfolio tradition — broadsheet-inspired, serif-driven, monochrome with intentional restraint
 
 ## Quick Start
 
@@ -274,86 +243,90 @@ Color is rationed, not decorated. Cream Paper is the default for 80% of surface 
 ```css
 :root {
   /* Colors */
-  --color-espresso: #522c25;
-  --color-burnt-orange: #c03001;
-  --color-amber-ink: #c46500;
-  --color-marigold-wash: #febf6f;
-  --color-dusty-blue: #89b4ca;
-  --color-cream-paper: #fff9f2;
-  --color-linen-beige: #f6ede3;
-  --color-taupe-hairline: #e6dad4;
-  --color-sandstone: #cbbbb4;
-  --color-coffee-dust: #977e77;
+  --color-parchment: #e2dedb;
+  --color-bone-cream: #cdc6be;
+  --color-ink-black: #1d1d1b;
+  --color-charcoal: #69645f;
+  --color-pure-black: #000000;
+  --color-ember-orange: #c03f13;
 
   /* Typography — Font Families */
-  --font-little-amps: 'Little Amps', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-inclusive-sans: 'Inclusive Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-necto-mono: 'Necto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-roboto-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-gtstandard-m: 'GTStandard-M', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-editorial-new: 'Editorial New', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-canopee: 'Canopee', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-domaine-display: 'Domaine Display', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-germgoth: 'Germgoth', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
-  --text-caption: 10px;
-  --leading-caption: 1.1;
-  --tracking-caption: 0.5px;
-  --text-body: 14px;
-  --leading-body: 1.6;
-  --tracking-body: 0.7px;
-  --text-heading-sm: 20px;
-  --leading-heading-sm: 1;
-  --tracking-heading-sm: -2px;
-  --text-heading: 22px;
-  --leading-heading: 1;
-  --tracking-heading: -2.2px;
-  --text-display: 50px;
-  --leading-display: 0.85;
-  --tracking-display: -5px;
+  --text-caption: 14px;
+  --leading-caption: 1.18;
+  --tracking-caption: -0.27px;
+  --text-body-sm: 16px;
+  --leading-body-sm: 1.27;
+  --tracking-body-sm: -0.16px;
+  --text-subheading: 22px;
+  --leading-subheading: 1.18;
+  --tracking-subheading: -0.55px;
+  --text-heading-sm: 32px;
+  --leading-heading-sm: 1.11;
+  --tracking-heading-sm: -0.96px;
+  --text-heading: 65px;
+  --leading-heading: 0.91;
+  --tracking-heading: -2.08px;
+  --text-heading-lg: 122px;
+  --leading-heading-lg: 0.79;
+  --tracking-heading-lg: -4.88px;
+  --text-display: 446px;
+  --leading-display: 0.73;
+  --tracking-display: -22.3px;
 
   /* Typography — Weights */
+  --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
 
   /* Spacing */
+  --spacing-unit: 4px;
   --spacing-4: 4px;
-  --spacing-5: 5px;
-  --spacing-6: 6px;
   --spacing-7: 7px;
-  --spacing-8: 8px;
   --spacing-10: 10px;
   --spacing-12: 12px;
   --spacing-14: 14px;
-  --spacing-15: 15px;
-  --spacing-16: 16px;
-  --spacing-20: 20px;
+  --spacing-17: 17px;
   --spacing-22: 22px;
-  --spacing-24: 24px;
-  --spacing-30: 30px;
+  --spacing-28: 28px;
+  --spacing-29: 29px;
   --spacing-36: 36px;
-  --spacing-90: 90px;
+  --spacing-43: 43px;
+  --spacing-58: 58px;
+  --spacing-65: 65px;
+  --spacing-115: 115px;
 
   /* Layout */
-  --page-max-width: 1200px;
-  --section-gap: 40-64px;
-  --card-padding: 24-36px;
-  --element-gap: 6-12px;
+  --page-max-width: 1440px;
+  --section-gap: 43px;
+  --card-padding: 24px;
+  --element-gap: 14px;
 
   /* Border Radius */
-  --radius-sm: 3px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 22px;
+  --radius-sm: 2.88px;
+  --radius-lg: 7.2px;
+  --radius-xl: 11.52px;
 
   /* Named Radii */
-  --radius-cards: 8px;
-  --radius-badges: 3px;
-  --radius-images: 8px;
-  --radius-inputs: 3px;
-  --radius-buttons: 3px;
+  --radius-tags: 2.88px;
+  --radius-cards: 11.52px;
+  --radius-images: 0px;
+  --radius-buttons: 2.88px;
+
+  /* Shadows */
+  --shadow-sm: rgba(29, 29, 27, 0.2) -4px 4px 6px 0px;
+  --shadow-sm-2: rgba(29, 29, 27, 0.2) -5px 3px 6px 0px;
 
   /* Surfaces */
-  --surface-cream-paper: #fff9f2;
-  --surface-linen-beige: #f6ede3;
-  --surface-sandstone: #cbbbb4;
+  --surface-parchment: #e2dedb;
+  --surface-bone-cream: #cdc6be;
+  --surface-ink-black: #1d1d1b;
+  --surface-pure-black: #000000;
 }
 ```
 
@@ -362,63 +335,65 @@ Color is rationed, not decorated. Cream Paper is the default for 80% of surface 
 ```css
 @theme {
   /* Colors */
-  --color-espresso: #522c25;
-  --color-burnt-orange: #c03001;
-  --color-amber-ink: #c46500;
-  --color-marigold-wash: #febf6f;
-  --color-dusty-blue: #89b4ca;
-  --color-cream-paper: #fff9f2;
-  --color-linen-beige: #f6ede3;
-  --color-taupe-hairline: #e6dad4;
-  --color-sandstone: #cbbbb4;
-  --color-coffee-dust: #977e77;
+  --color-parchment: #e2dedb;
+  --color-bone-cream: #cdc6be;
+  --color-ink-black: #1d1d1b;
+  --color-charcoal: #69645f;
+  --color-pure-black: #000000;
+  --color-ember-orange: #c03f13;
 
   /* Typography */
-  --font-little-amps: 'Little Amps', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-inclusive-sans: 'Inclusive Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-necto-mono: 'Necto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-roboto-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-gtstandard-m: 'GTStandard-M', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-editorial-new: 'Editorial New', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-canopee: 'Canopee', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-domaine-display: 'Domaine Display', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-germgoth: 'Germgoth', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Typography — Scale */
-  --text-caption: 10px;
-  --leading-caption: 1.1;
-  --tracking-caption: 0.5px;
-  --text-body: 14px;
-  --leading-body: 1.6;
-  --tracking-body: 0.7px;
-  --text-heading-sm: 20px;
-  --leading-heading-sm: 1;
-  --tracking-heading-sm: -2px;
-  --text-heading: 22px;
-  --leading-heading: 1;
-  --tracking-heading: -2.2px;
-  --text-display: 50px;
-  --leading-display: 0.85;
-  --tracking-display: -5px;
+  --text-caption: 14px;
+  --leading-caption: 1.18;
+  --tracking-caption: -0.27px;
+  --text-body-sm: 16px;
+  --leading-body-sm: 1.27;
+  --tracking-body-sm: -0.16px;
+  --text-subheading: 22px;
+  --leading-subheading: 1.18;
+  --tracking-subheading: -0.55px;
+  --text-heading-sm: 32px;
+  --leading-heading-sm: 1.11;
+  --tracking-heading-sm: -0.96px;
+  --text-heading: 65px;
+  --leading-heading: 0.91;
+  --tracking-heading: -2.08px;
+  --text-heading-lg: 122px;
+  --leading-heading-lg: 0.79;
+  --tracking-heading-lg: -4.88px;
+  --text-display: 446px;
+  --leading-display: 0.73;
+  --tracking-display: -22.3px;
 
   /* Spacing */
   --spacing-4: 4px;
-  --spacing-5: 5px;
-  --spacing-6: 6px;
   --spacing-7: 7px;
-  --spacing-8: 8px;
   --spacing-10: 10px;
   --spacing-12: 12px;
   --spacing-14: 14px;
-  --spacing-15: 15px;
-  --spacing-16: 16px;
-  --spacing-20: 20px;
+  --spacing-17: 17px;
   --spacing-22: 22px;
-  --spacing-24: 24px;
-  --spacing-30: 30px;
+  --spacing-28: 28px;
+  --spacing-29: 29px;
   --spacing-36: 36px;
-  --spacing-90: 90px;
+  --spacing-43: 43px;
+  --spacing-58: 58px;
+  --spacing-65: 65px;
+  --spacing-115: 115px;
 
   /* Border Radius */
-  --radius-sm: 3px;
-  --radius-lg: 8px;
-  --radius-xl: 12px;
-  --radius-2xl: 22px;
+  --radius-sm: 2.88px;
+  --radius-lg: 7.2px;
+  --radius-xl: 11.52px;
+
+  /* Shadows */
+  --shadow-sm: rgba(29, 29, 27, 0.2) -4px 4px 6px 0px;
+  --shadow-sm-2: rgba(29, 29, 27, 0.2) -5px 3px 6px 0px;
 }
 ```

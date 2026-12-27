@@ -1,0 +1,68 @@
+{{> _head.html}}
+{{> _header.html}}
+
+<section class="section section--page">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p>
+        <h1 class="section-title" id="accountTitle">Мой кабинет</h1>
+        <p class="section-lead" id="accountLead">Ваши данные и записи на мероприятия.</p>
+      </div>
+    </div>
+
+    <div class="account-layout">
+      <div class="account-card">
+        <div class="account-card-head">
+          <h2 class="card-title">Профиль</h2>
+          <p class="card-subtitle">Имя и e-mail используются для записи на мероприятия.</p>
+        </div>
+        <form class="form" id="profileForm" novalidate>
+          <div class="field">
+            <label class="field-label" for="profileName">ИМЯ</label>
+            <input class="input" id="profileName" name="name" type="text" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="profileEmail">E-MAIL</label>
+            <input class="input" id="profileEmail" name="email" type="email" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="profilePassword">НОВЫЙ ПАРОЛЬ (НЕОБЯЗАТЕЛЬНО)</label>
+            <input class="input" id="profilePassword" name="password" type="password" autocomplete="new-password" placeholder="Оставьте пустым, чтобы не менять">
+          </div>
+          <div class="form-message" id="profileMessage" aria-live="polite"></div>
+          <button class="btn btn-primary" type="submit" id="profileSubmit">СОХРАНИТЬ</button>
+        </form>
+      </div>
+
+      <div class="account-card account-card--wide">
+        <div class="account-card-head account-card-head--row">
+          <div>
+            <h2 class="card-title">Мои записи</h2>
+            <p class="card-subtitle">Записи на мероприятия. Можно отменить запись — место вернётся в каталог.</p>
+          </div>
+          <button class="btn btn-ghost btn-small" id="refreshRegsBtn" type="button">ОБНОВИТЬ</button>
+        </div>
+        <div id="myRegsState" class="catalog-state" aria-live="polite"></div>
+        <div class="table-wrap">
+          <table class="data-table" id="myRegsTable">
+            <thead>
+              <tr>
+                <th>МЕРОПРИЯТИЕ</th>
+                <th>ДАТА</th>
+                <th>ПЛОЩАДКА</th>
+                <th>СТАТУС</th>
+                <th>ДЕЙСТВИЕ</th>
+              </tr>
+            </thead>
+            <tbody id="myRegsBody">
+            </tbody>
+          </table>
+        </div>
+        <div class="mobile-cards" id="myRegsCards"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{> _footer.html}}

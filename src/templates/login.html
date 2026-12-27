@@ -1,0 +1,34 @@
+{{> _head.html}}
+{{> _header.html}}
+
+<section class="section section--page">
+  <div class="container auth-layout">
+    <div class="auth-intro">
+      <p class="eyebrow">АККАУНТ</p>
+      <h1 class="section-title">Вход</h1>
+      <p class="body-text">Вход нужен для записи на мероприятия, просмотра своих событий и отмены записей.</p>
+      <p class="body-text auth-note">Нет аккаунта? <a class="text-link" href="/register">Зарегистрируйтесь</a>.</p>
+      <div class="demo-box">
+        <p class="demo-box-title">ДЕМО-ДОСТУП</p>
+        <p class="demo-box-line"><span>Организатор:</span> organizer@festivalhub.ru / Admin123!</p>
+        <p class="demo-box-line"><span>Посетитель:</span> anna@example.com / Festival123!</p>
+      </div>
+    </div>
+    <div class="auth-card">
+      <form class="form" id="loginForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="loginEmail">E-MAIL</label>
+          <input class="input" id="loginEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label class="field-label" for="loginPassword">ПАРОЛЬ</label>
+          <input class="input" id="loginPassword" name="password" type="password" autocomplete="current-password" required placeholder="Ваш пароль">
+        </div>
+        <div class="form-message" id="loginMessage" aria-live="polite"></div>
+        <button class="btn btn-primary btn-full" type="submit" id="loginSubmit">ВОЙТИ</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{{> _footer.html}}

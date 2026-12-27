@@ -1,0 +1,33 @@
+{{> _head.html}}
+{{> _header.html}}
+
+<section class="section section--page">
+  <div class="container auth-layout">
+    <div class="auth-intro">
+      <p class="eyebrow">АККАУНТ</p>
+      <h1 class="section-title">Регистрация</h1>
+      <p class="body-text">Аккаунт нужен для записи на мероприятия и управления своими записями.</p>
+      <p class="body-text auth-note">Уже есть аккаунт? <a class="text-link" href="/login">Войдите</a>.</p>
+    </div>
+    <div class="auth-card">
+      <form class="form" id="registerForm" novalidate>
+        <div class="field">
+          <label class="field-label" for="regName">ИМЯ</label>
+          <input class="input" id="regName" name="name" type="text" autocomplete="name" required placeholder="Как вас зовут">
+        </div>
+        <div class="field">
+          <label class="field-label" for="regEmail">E-MAIL</label>
+          <input class="input" id="regEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label class="field-label" for="regPassword">ПАРОЛЬ</label>
+          <input class="input" id="regPassword" name="password" type="password" autocomplete="new-password" required placeholder="Минимум 6 символов">
+        </div>
+        <div class="form-message" id="registerMessage" aria-live="polite"></div>
+        <button class="btn btn-primary btn-full" type="submit" id="registerSubmit">СОЗДАТЬ АККАУНТ</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{{> _footer.html}}

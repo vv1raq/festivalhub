@@ -1,0 +1,74 @@
+{{> _head.html}}
+{{> _header.html}}
+
+<section class="section section--page">
+  <div class="container">
+    <a class="back-link" href="/#catalog">← Назад к афише</a>
+
+    <div id="eventState" class="catalog-state" aria-live="polite"></div>
+
+    <div class="event-layout" id="eventLayout" style="display:none">
+      <div class="event-media">
+        <div class="event-image-wrap">
+          <img class="event-image" id="eventImage" src="" alt="" loading="lazy">
+          <div class="event-image-placeholder" id="eventImagePlaceholder">
+            <span class="placeholder-mark">festival hub</span>
+          </div>
+        </div>
+        <div class="event-meta-card">
+          <div class="meta-row">
+            <span class="meta-label">КАТЕГОРИЯ</span>
+            <span class="meta-value" id="eventCategory"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">ПЛОЩАДКА</span>
+            <span class="meta-value" id="eventVenue"></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">АДРЕС</span>
+            <span class="meta-value" id="eventAddress"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-content">
+        <p class="eyebrow" id="eventDateLabel"></p>
+        <h1 class="event-title" id="eventTitle"></h1>
+        <p class="event-description" id="eventDescription"></p>
+
+        <div class="event-details">
+          <div class="detail-pill">
+            <span class="detail-pill-label">НАЧАЛО</span>
+            <span class="detail-pill-value" id="eventStart"></span>
+          </div>
+          <div class="detail-pill">
+            <span class="detail-pill-label">ОКОНЧАНИЕ</span>
+            <span class="detail-pill-value" id="eventEnd"></span>
+          </div>
+          <div class="detail-pill">
+            <span class="detail-pill-label">ВМЕСТИМОСТЬ</span>
+            <span class="detail-pill-value" id="eventCapacity"></span>
+          </div>
+          <div class="detail-pill detail-pill--accent" id="seatsPill">
+            <span class="detail-pill-label">СВОБОДНО</span>
+            <span class="detail-pill-value" id="eventFreeSeats"></span>
+          </div>
+        </div>
+
+        <div class="register-box" id="registerBox">
+          <div class="register-box-info">
+            <p class="register-box-title" id="registerBoxTitle">Записаться на мероприятие</p>
+            <p class="register-box-text" id="registerBoxText">После записи место резервируется сразу. Отменить запись можно в личном кабинете.</p>
+          </div>
+          <div class="register-box-action">
+            <button class="btn btn-primary" id="registerBtn" type="button">ЗАПИСАТЬСЯ</button>
+            <button class="btn btn-ghost" id="cancelMyRegistrationBtn" type="button" style="display:none">ОТМЕНИТЬ ЗАПИСЬ</button>
+          </div>
+        </div>
+        <div class="inline-message" id="eventMessage" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{> _footer.html}}
